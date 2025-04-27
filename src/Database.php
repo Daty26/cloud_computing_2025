@@ -9,7 +9,7 @@ class Database{
     private $connection;
 
     private $host = 'localhost';
-    private $dbName = 'appoint';
+    private $dbName = 'postgres';
     private $username = 'postgres';
     private $password = '1234';
     private $port = 5432;

@@ -1,4 +1,6 @@
 <?php
+
+    require_once __DIR__ . '/../src/autoload.php';
     //checking db connection
     //require_once __DIR__ . '/../src/Database.php';
     //
@@ -10,6 +12,17 @@
     //} catch (Exception $e) {
     //    echo "Connection is failed: ";
     //}
+    use App\Service\AppointmentService;
+
+
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $appointment = new AppointmentService();
+        $appointmentId = $appointment->save($_POST);
+        header('Location: index.php');
+        exit();
+    }
+
     include_once __DIR__ . '/../templates/header.php';
     include_once __DIR__ . '/../templates/app_form.php';
     include_once __DIR__ . '/../templates/footer.php';

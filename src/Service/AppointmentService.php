@@ -13,6 +13,7 @@ class AppointmentService{
     private ?string $option2;
     private ?string $option3;
     private int $duration_minutes;
+    private int $duration_hours;
     private $db;
 
     public function __construct()
@@ -28,7 +29,7 @@ class AppointmentService{
         $this->option1 = $data['option1'];
         $this->option2 = $data['option2'] ?? null;
         $this->option3 = $data['option3'] ?? null;
-        $this->duration_minutes = (int)$data['duration_minutes'];
+        $this->duration_minutes = (int)$data['duration_minutes'] + ((int)$data['duration_hours']*60);
 
         $stmt = $this->db->prepare("
             INSERT INTO appointments (creator, title, description, location, option1, option2, option3, duration_minutes)
@@ -48,6 +49,14 @@ class AppointmentService{
         ]);
 
 
-        return (int)$this-> db-> lastInsertId();
+        return (int)$this-> db->lastInsertId();
     }
+
+    public function findById(int $id) :array{
+        $stmt = $this->db->prepare("SELECT * FROM appointments WHERE id = :id");
+        $stmt->execute(['id' => $id]);
+        $res = $stmt->fetch(\PDO::FETCH_ASSOC);
+        return $res;
+    }
+
 }

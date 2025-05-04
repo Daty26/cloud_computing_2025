@@ -19,7 +19,7 @@
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $appointment = new AppointmentService();
         $appointmentId = $appointment->save($_POST);
-        header('Location: index.php');
+        header('Location: results.php?id=' . $appointmentId);
         exit();
     }
 

@@ -9,7 +9,6 @@ nav{
     box-shadow: 0 2px 4px 0 rgba(0,0,0,.2);
 }
 .app-cont{
-    max-width: 1140px;
     border-radius: 5px;
     border: 1px solid rgb(229, 229, 229);
     padding: 30px;
@@ -22,4 +21,9 @@ nav{
 .button-cont{
     display: flex;
     justify-content: center;
+}
+@media (min-width: 1400px){
+    .app-cont{
+        max-width: 1140px;
+    }
 }

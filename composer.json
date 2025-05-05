@@ -1,0 +1,14 @@
+{
+    "name": "cloud_computing/appoint_cord",
+    "autoload": {
+        "psr-4": {
+            "CloudComputing\\AppointCord\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Temirlan Altayev"
+        }
+    ],
+    "require": {}
+}

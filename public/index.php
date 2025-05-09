@@ -1,30 +1,18 @@
 <?php
 
-    require_once __DIR__ . '/../src/autoload.php';
-    //checking db connection
-    //require_once __DIR__ . '/../src/Database.php';
-    //
-    //use App\Database;
-    //
-    //try {
-    //    $db = Database::getInstance()->getConnection();
-    //    echo "Database is connectedd!";
-    //} catch (Exception $e) {
-    //    echo "Connection is failed: ";
-    //}
-    use App\Service\AppointmentService;
+require_once __DIR__ . '/../vendor/autoload.php';
 
 
+use CloudComputing\AppointCord\Controller\AppointmentController;
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $appointment = new AppointmentService();
-        $appointmentId = $appointment->save($_POST);
-        header('Location: results.php?id=' . $appointmentId);
-        exit();
-    }
+$controller = new AppointmentController();
 
-    include_once __DIR__ . '/../templates/header.php';
-    include_once __DIR__ . '/../templates/app_form.php';
-    include_once __DIR__ . '/../templates/footer.php';
-?>
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $controller->createAppointment();
+}elseif (isset($_GET['id'])){
+    $appointmentId = $_GET['id'];
+    $controller->showResults($appointmentId);
+}else{
+    $controller->showForm();
+}

@@ -9,7 +9,7 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark mb-4">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#" style="color: black">Appointment App</a>
+            <a class="navbar-brand" href="index.php" style="color: black">Appointment App</a>
         </div>
     </nav>
     <div class="container-sm app-cont">

@@ -13,7 +13,6 @@ class AppointmentService
     public function __construct(){
         $this->db = Database::getInstance()->getConnection();
     }
-
     public function save(Appointment $appointment): int{
         $total_min = $appointment ->getDurationMinutes() + ($appointment->getDurationHours() *60);
 
@@ -48,13 +47,20 @@ class AppointmentService
                 $data['option1'],
                 $data['option2'],
                 $data['option3'],
-                $data['duration_minutes'] % 60, // Calculate remaining minutes
-                intdiv($data['duration_minutes'], 60) // Calculate total hours
+                $data['duration_minutes'] % 60,
+                intdiv($data['duration_minutes'], 60)
             );
             return $appointment;
         }
         return null;
     }
-
-
+    public function saveReply( int $appointmentId, string $responderName, string $selectedOption){
+        $stmt = $this->db->prepare("INSERT INTO replies (appointment_id, responder_name, selected_option) 
+                                        VALUES (:appointment_id, :responder_name, :selected_option)");
+        $stmt->execute([
+            'appointment_id' => $appointmentId,
+            'responder_name' => $responderName,
+            'selected_option' => $selectedOption,
+        ]);
+    }
 }

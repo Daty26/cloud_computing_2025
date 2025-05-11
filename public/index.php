@@ -9,9 +9,16 @@ $controller = new AppointmentController();
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
-    $controller->createAppointment();
-}elseif (isset($_GET['id'])){
-    $appointmentId = $_GET['id'];
+    if (isset($_POST['responder_name'])){
+        $controller->processReply();
+    }else{
+        $controller->createAppointment();
+    }
+}elseif (isset($_GET['id'], $_GET['reply'])){
+    $appointmentId = (int)$_GET['id'];
+    $controller->showReplies($appointmentId);
+}elseif (isset($_GET['id'])) {
+    $appointmentId = (int)$_GET['id'];
     $controller->showResults($appointmentId);
 }else{
     $controller->showForm();

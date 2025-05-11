@@ -33,9 +33,9 @@
                 <?php if ($appointment->getOption3()): ?>
                     <div class="form-check">
                         <input class="form-check-input" type="radio" name="selected_option" id="option3"
-                               value="<?=$appointment->getOption2()?>">
+                               value="<?=$appointment->getOption3()?>">
                         <label class="form-check-label" for="option3">
-                            <?= $appointment->getOption2() ?>
+                            <?= $appointment->getOption3() ?>
                         </label>
                     </div>
                 <?php endif; ?>

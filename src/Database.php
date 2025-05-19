@@ -7,21 +7,18 @@ use PDOException;
 class Database{
     private static $instance = null;
     private $connection;
-
-    private $host = 'localhost';
-    private $dbName = 'postgres';
-    private $username = 'postgres';
-    private $password = '1234';
-    private $port = 5432;
-
-    private function __construct(){
+    private function __construct() {
         try {
-            $dsn = "pgsql:host={$this->host};port={$this->port};dbname={$this->dbName}";
-            $this->connection = new PDO($dsn, $this->username, $this->password, [
+            // Load database configuration
+            $config = require __DIR__ . '/../config/config.php';
+
+            $dsn = "pgsql:host={$config['db_host']};port={$config['db_port']};dbname={$config['db_name']}";
+            $this->connection = new PDO($dsn, $config['db_user'], $config['db_pass'], [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
             ]);
         } catch (PDOException $e) {
-            die('Database connection failed: ' . $e->getMessage());
+            error_log('Database connection failed: ' . $e->getMessage());
+            die('Database connection failed. Please try again later.');
         }
     }
     public static function getInstance(){

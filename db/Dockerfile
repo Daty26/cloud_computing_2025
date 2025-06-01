@@ -7,9 +7,12 @@ RUN zypper --non-interactive refresh && \
 RUN mkdir -p /var/lib/pgsql/data && \
     chown -R postgres:postgres /var/lib/pgsql && \
     chmod -R 700 /var/lib/pgsql
-
+RUN mkdir -p /run/postgresql && \
+    chown postgres:postgres /run/postgresql && \
+    chmod 775 /run/postgresql
 USER postgres
 RUN initdb /var/lib/pgsql/data
+
 
 EXPOSE 5432
 

@@ -1,7 +1,7 @@
 FROM opensuse/leap:latest
 
 RUN zypper --non-interactive refresh && \
-    zypper --non-interactive install --no-confirm postgresql-server postgresql && \
+    zypper --non-interactive install --no-confirm postgresql-server postgresql vim && \
     zypper clean
 
 RUN mkdir -p /var/lib/pgsql/data && \
@@ -12,6 +12,9 @@ RUN mkdir -p /run/postgresql && \
     chmod 775 /run/postgresql
 USER postgres
 RUN initdb /var/lib/pgsql/data
+
+RUN echo "listen_addresses = '*'" >> /var/lib/pgsql/data/postgresql.conf && \
+    echo "host all all 0.0.0.0/0 md5" >> /var/lib/pgsql/data/pg_hba.conf
 
 
 EXPOSE 5432

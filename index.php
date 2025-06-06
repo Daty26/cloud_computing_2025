@@ -8,7 +8,7 @@ use CloudComputing\AppointCord\Controller\AppointmentController;
 
 $controller = new AppointmentController();
 
-
+echo "<p>Served by: " . gethostname() . "</p>";
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     if (isset($_POST['responder_name'])){
         $controller->processReply();

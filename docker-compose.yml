@@ -1,0 +1,60 @@
+version: '3.9'
+
+services:
+  db:
+    image: appoint-cord-db
+    container_name: db
+    ports:
+      - "127.0.0.1:5434:5432"
+    networks:
+      - backend
+
+  web1:
+    image: appoint-cord
+    container_name: web1
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+    environment:
+      - DB_HOST=db
+      - DB_NAME=postgres
+      - DB_USER=postgres
+      - DB_PASSWORD=1234
+      - DB_PORT=5432
+
+  web2:
+    image: appoint-cord
+    container_name: web2
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+    environment:
+      - DB_HOST=db
+      - DB_NAME=postgres
+      - DB_USER=postgres
+      - DB_PASSWORD=1234
+      - DB_PORT=5432
+
+  haproxy:
+    build:
+      context: .
+      dockerfile: Dockerfile-haproxy
+    container_name: haproxy
+    depends_on:
+      - web1
+      - web2
+    ports:
+      - "80:80"
+    networks:
+      - frontend
+    volumes:
+      - ./loadBalancer/loadBalancer.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
+networks:
+  frontend:
+  backend:
+    internal: true

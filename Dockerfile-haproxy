@@ -1,0 +1,11 @@
+FROM opensuse/leap:latest
+
+RUN zypper refresh && \
+    zypper install -y haproxy && \
+    zypper clean
+
+RUN mkdir -p /usr/local/etc/haproxy
+COPY loadBalancer/loadBalancer.cfg /usr/local/etc/haproxy/haproxy.cfg
+
+ENTRYPOINT ["haproxy", "-f", "/usr/local/etc/haproxy/haproxy.cfg", "-db"]
+

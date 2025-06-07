@@ -33,7 +33,7 @@ class AppointmentController{
             (int)$_POST['duration_minutes'],
             (int)$_POST['duration_hours']
         );
-
+//        echo json_encode($appointment);
         $appointmentId = $this->service->save($appointment);
         header('Location: index.php?id=' . $appointmentId);
         exit();

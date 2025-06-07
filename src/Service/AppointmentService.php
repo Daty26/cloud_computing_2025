@@ -31,6 +31,7 @@ class AppointmentService
             'option3' => $appointment->getOption3() ?:null,
             'duration_minutes' => $total_min,
         ]);
+//        echo var_dump($stmt);
 
         return (int)$this->db->lastInsertId();
     }

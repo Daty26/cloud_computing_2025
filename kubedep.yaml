@@ -4,7 +4,7 @@ kind: Namespace
 metadata:
   name: appoint-cord
 ---
-# Database Deployment
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -23,17 +23,12 @@ spec:
       containers:
         - name: postgres
           image: appoint-cord-db
+          imagePullPolicy: Never
           ports:
             - containerPort: 5432
           env:
             - name: POSTGRES_PASSWORD
               value: "1234"
-          volumeMounts:
-            - name: pgdata
-              mountPath: /var/lib/pgsql/data
-      volumes:
-        - name: pgdata
-          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
@@ -48,7 +43,7 @@ spec:
       targetPort: 5432
   clusterIP: None  # Headless for direct connection
 ---
-# Web App Deployment
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -67,13 +62,14 @@ spec:
       containers:
         - name: web
           image: appoint-cord
+          imagePullPolicy: Never
           ports:
             - containerPort: 80
           env:
             - name: DB_HOST
               value: postgres-db
             - name: DB_NAME
-              value: appoint_db
+              value: postgres
             - name: DB_USER
               value: postgres
             - name: DB_PASSWORD
@@ -91,7 +87,7 @@ spec:
     - port: 80
       targetPort: 80
 ---
-# HAProxy Deployment
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -110,6 +106,7 @@ spec:
       containers:
         - name: haproxy
           image: custom-haproxy
+          imagePullPolicy: Never
           ports:
             - containerPort: 80
           volumeMounts:
@@ -134,7 +131,7 @@ spec:
       targetPort: 80
       nodePort: 30080
 ---
-# HAProxy ConfigMap
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -144,17 +141,17 @@ metadata:
 data:
   haproxy.cfg: |
     global
-        log stdout format raw
+    daemon
+    maxconn 256
     defaults
-        log     global
-        mode    http
-        timeout connect 5000ms
-        timeout client  50000ms
-        timeout server  50000ms
+    mode    http
+    timeout connect 5000ms
+    timeout client  50000ms
+    timeout server  50000ms
     frontend http_front
-        bind *:80
-        default_backend web_back
+    bind *:80
+    default_backend web_back
     backend web_back
-        balance roundrobin
-        server web1 web-app:80 check
-        server web2 web-app:80 check
+    balance roundrobin
+    server web1 web-app:80 check
+    server web2 web-app:80 check

@@ -4,9 +4,6 @@
 `git clone https://gitlab.hof-university.de/Daty/cloud_computing_2025.git`
 
 `cd cloud_computing_2025`
-* **Install PHP dependencies:**
-
-  `composer install`
 
 ## Docker Compose Setup:
 `docker-compose up --build`

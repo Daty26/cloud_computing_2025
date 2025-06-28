@@ -14,6 +14,7 @@ WORKDIR /srv/www/htdocs
 
 COPY ./ /srv/www/htdocs/
 
+#RUN composer install
 
 RUN chown -R wwwrun:www /srv/www/htdocs
 RUN echo "ServerName localhost" >> /etc/apache2/httpd.conf

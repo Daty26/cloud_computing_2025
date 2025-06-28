@@ -36,7 +36,7 @@
         <tr><th>Location</th><td><?= $appointment->getLocation() ?? '———'?></td></tr>
         <tr><th>Option 1</th><td><?= $appointment->getOption1() ?></td></tr>
         <tr><th>Option 2</th><td><?= $appointment->getOption2() ?? '———'?></td></tr>
-        <tr><th>Option 3</th><td><?= $appointment->getOption2() ?? '———'?></td></tr>
+        <tr><th>Option 3</th><td><?= $appointment->getOption3() ?? '———'?></td></tr>
         <tr>
             <th>Duration</th>
             <td><?= $appointment->getDurationHours()?> hours,

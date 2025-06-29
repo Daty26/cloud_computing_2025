@@ -10,14 +10,18 @@
 
 ## Kubernetes Setup (worked with minikube):
 
-```
-minikube start
-docker build -t appoint-cord -f Dockerfile .
-docker build -t appoint-cord-db -f db/Dockerfile .
-docker build -t custom-haproxy -f Dockerfile-haproxy .
 
+`minikube start`
+
+#### Build the images, if you haven't done it
+```
+docker build -t appoint-cord -f Dockerfile .
+docker build -t appoint-cord-db -f db/Dockerfile db
+docker build -t custom-haproxy -f Dockerfile-haproxy .
+```
+```
 minikube image load appoint-cord
 minikube image load appoint-cord-db
 minikube image load custom-haproxy
 kubectl apply -f kubedep.yaml
-minikube service haproxy -n appoint-cord```
+minikube service haproxy -n appoint-cord

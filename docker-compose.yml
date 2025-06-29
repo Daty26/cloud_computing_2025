@@ -2,6 +2,8 @@ version: '3.9'
 
 services:
   db:
+    build:
+      context: ./db
     image: appoint-cord-db
     container_name: db
     ports:
@@ -10,6 +12,8 @@ services:
       - backend
 
   web1:
+    build:
+      context: .
     image: appoint-cord
     container_name: web1
     depends_on:
@@ -25,6 +29,8 @@ services:
       - DB_PORT=5432
 
   web2:
+    build:
+      context: .
     image: appoint-cord
     container_name: web2
     depends_on:

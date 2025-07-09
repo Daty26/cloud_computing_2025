@@ -8,6 +8,8 @@
 ## Docker Compose Setup:
 `docker-compose up --build`
 
+Open the website with: http://localhost/index.php   
+
 ## Kubernetes Setup (worked with minikube):
 
 

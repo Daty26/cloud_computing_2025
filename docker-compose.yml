@@ -50,6 +50,7 @@ services:
       context: .
       dockerfile: Dockerfile-haproxy
     container_name: haproxy
+    image: custom-haproxy
     depends_on:
       - web1
       - web2

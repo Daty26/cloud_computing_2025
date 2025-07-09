@@ -27,3 +27,9 @@ minikube image load appoint-cord-db
 minikube image load custom-haproxy
 kubectl apply -f kubedep.yaml
 minikube service haproxy -n appoint-cord
+```
+
+## Or through
+`kubectl port-forward svc/haproxy 8080:80 -n appoint-cord`
+
+Open the website with: http://localhost:8080/
